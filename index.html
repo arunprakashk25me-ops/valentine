@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our 2nd Valentine 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* PAGE 1 - Violet Flower Background */
+#page1 {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #4b0082, #6a0dad, #8a2be2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Flower Effect */
+.flower {
+    position: absolute;
+    font-size: 25px;
+    animation: float 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+/* Heart Button */
+.heart-btn {
+    font-size: 80px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.heart-btn:hover {
+    transform: scale(1.2);
+}
+
+/* PAGE 2 */
+#page2 {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #5a189a, #9d4edd);
+    text-align: center;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Kiss background emojis */
+.kiss {
+    position: absolute;
+    font-size: 30px;
+    animation: float 10s linear infinite;
+    opacity: 0.5;
+}
+
+/* Button */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: #6a0dad;
+}
+
+/* VIDEO PAGE */
+#videoPage {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+}
+
+video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="yoursong.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <div class="heart-btn" onclick="openPage2()">💜</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+    <h1>😘</h1>
+    <h2>It’s Our 2nd Valentine’s To Celebrate 💜</h2>
+    <br>
+    <button onclick="playVideo()">Click To Watch Our Love Story 🎥</button>
+</div>
+
+<!-- VIDEO PAGE -->
+<div id="videoPage">
+    <video id="loveVideo" controls>
+        <source src="yourvideo.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+
+/* Violet Flowers */
+for (let i = 0; i < 30; i++) {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(flower);
+}
+
+/* Kiss Emojis */
+for (let i = 0; i < 25; i++) {
+    let kiss = document.createElement("div");
+    kiss.className = "kiss";
+    kiss.innerHTML = "😘";
+    kiss.style.left = Math.random() * 100 + "vw";
+    kiss.style.animationDuration = (6 + Math.random() * 6) + "s";
+    document.body.appendChild(kiss);
+}
+
+function openPage2() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "flex";
+}
+
+function playVideo() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("videoPage").style.display = "block";
+    document.getElementById("loveVideo").play();
+}
+
+</script>
+
+</body>
+</html>
